@@ -1,0 +1,37 @@
+openapi: 3.0.0
+info:
+  title: Full Stack API
+  description: API for the Full Stack Project
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local server
+paths:
+  /:
+    get:
+      summary: Welcome message
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Welcome to the API
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Server is up and running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
